@@ -1,0 +1,104 @@
+1.Write a program to filter a list of names. Use textbox, and ul. On typing the letters in the textbox the list should be filtered.
+
+Ans:   <!DOCTYPE html>
+<html>
+<head>
+  <title>Filter Names</title>
+</head>
+<body>
+
+<input type="text" id="search" placeholder="Type to search...">
+
+<ul id="nameList">
+  <li>Vajitha</li>
+  <li>Arun</li>
+  <li>Kiran</li>
+  <li>Divya</li>
+  <li>Rahul</li>
+</ul>
+
+<script>
+const input = document.getElementById("search");
+const list = document.getElementById("nameList");
+const items = list.getElementsByTagName("li");
+
+input.addEventListener("keyup", function() {
+  let filter = input.value.toLowerCase();
+
+  for (let i = 0; i < items.length; i++) {
+    let text = items[i].textContent.toLowerCase();
+
+    if (text.includes(filter)) {
+      items[i].style.display = "";
+    } else {
+      items[i].style.display = "none";
+    }
+  }
+});
+</script>
+
+</body>
+</html>
+
+2.Display a list of cards containing movie name and image using javascript. 
+
+Ans:  <!DOCTYPE html>
+<html>
+<head>
+  <title>Movie Cards</title>
+  <style>
+    .card {
+      border: 1px solid #ccc;
+      width: 150px;
+      padding: 10px;
+      margin: 10px;
+      display: inline-block;
+      text-align: center;
+    }
+    img {
+      width: 100%;
+      height: 200px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="movies"></div>
+
+<script>
+const movieList = [
+  {
+    name: "Leo",
+    image: "https://via.placeholder.com/150"
+  },
+  {
+    name: "Jailer",
+    image: "https://via.placeholder.com/150"
+  },
+  {
+    name: "Vikram",
+    image: "https://via.placeholder.com/150"
+  }
+];
+
+const container = document.getElementById("movies");
+
+movieList.forEach(movie => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const img = document.createElement("img");
+  img.src = movie.image;
+
+  const title = document.createElement("h3");
+  title.textContent = movie.name;
+
+  card.appendChild(img);
+  card.appendChild(title);
+
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>
